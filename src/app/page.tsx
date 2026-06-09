@@ -1,101 +1,125 @@
-import Image from "next/image";
+import { Navbar } from "@/components/Navbar";
+import { GlobalStats } from "@/components/GlobalStats";
+import { VaultPanel } from "@/components/VaultPanel";
+import { LiquidationPanel } from "@/components/LiquidationPanel";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen bg-[#060408]">
+      <Navbar />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+        {/* Hero Section */}
+        <div className="flex flex-col items-center text-center mb-12 animate-slideUp">
+          {/* Animated badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-xs text-amber-400 font-medium mb-8">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse inline-block" />
+            Mint XUSD &middot; Collateralized Debt Protocol &middot; Base Sepolia
+          </div>
+
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4">
+            <span className="text-white">Mint Stablecoins.</span>
+            <br />
+            <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 bg-clip-text text-transparent">
+              Keep Your WETH.
+            </span>
+          </h1>
+
+          <p className="text-lg text-slate-400 max-w-2xl leading-relaxed">
+            Lock WETH as collateral. Mint XUSD stablecoin at 150%+ ratio.
+            <br className="hidden md:block" />
+            Repay anytime to reclaim your collateral.
+          </p>
+
+          {/* Key stats pills */}
+          <div className="flex flex-wrap justify-center gap-3 mt-6">
+            <div className="px-4 py-2 rounded-full bg-[#13101a] border border-amber-900/30 text-sm text-slate-400">
+              <span className="text-amber-400 font-semibold">150%</span> Min Collateral
+            </div>
+            <div className="px-4 py-2 rounded-full bg-[#13101a] border border-amber-900/30 text-sm text-slate-400">
+              <span className="text-amber-400 font-semibold">0%</span> Interest Rate
+            </div>
+            <div className="px-4 py-2 rounded-full bg-[#13101a] border border-amber-900/30 text-sm text-slate-400">
+              <span className="text-amber-400 font-semibold">1M</span> XUSD Ceiling
+            </div>
+            <div className="px-4 py-2 rounded-full bg-[#13101a] border border-amber-900/30 text-sm text-slate-400">
+              <span className="text-amber-400 font-semibold">5%</span> Liquidation Bonus
+            </div>
+          </div>
+        </div>
+
+        {/* Global Stats */}
+        <div className="mb-6 animate-fadeIn">
+          <GlobalStats />
+        </div>
+
+        {/* Vault Panel */}
+        <div className="mb-6 animate-fadeIn">
+          <VaultPanel />
+        </div>
+
+        {/* Liquidation Panel */}
+        <div className="mb-12 animate-fadeIn">
+          <LiquidationPanel />
+        </div>
+
+        {/* Protocol Mechanics */}
+        <div className="w-full rounded-2xl border border-amber-900/30 bg-[#0d0b10] overflow-hidden">
+          <div className="px-6 py-4 border-b border-amber-900/20">
+            <h2 className="text-sm font-semibold text-amber-500/80 uppercase tracking-widest">
+              How CoinX Works
+            </h2>
+          </div>
+          <div className="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                step: "01",
+                title: "Deposit WETH",
+                desc: "Lock collateral into your CDP vault. More collateral = more XUSD you can mint.",
+                color: "from-amber-500/20 to-amber-600/10",
+                border: "border-amber-500/20",
+              },
+              {
+                step: "02",
+                title: "Mint XUSD",
+                desc: "Create XUSD stablecoin against your WETH. Maintain at least 150% collateral ratio.",
+                color: "from-amber-400/20 to-amber-500/10",
+                border: "border-amber-400/20",
+              },
+              {
+                step: "03",
+                title: "Monitor Ratio",
+                desc: "Keep ratio above 150% to stay safe. Below 110% makes your vault liquidatable.",
+                color: "from-yellow-500/20 to-yellow-600/10",
+                border: "border-yellow-500/20",
+              },
+              {
+                step: "04",
+                title: "Repay & Reclaim",
+                desc: "Burn XUSD to reduce debt anytime. Repay fully to withdraw all your WETH.",
+                color: "from-emerald-500/20 to-emerald-600/10",
+                border: "border-emerald-500/20",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className={`rounded-xl p-4 bg-gradient-to-br ${item.color} border ${item.border} flex flex-col gap-3`}
+              >
+                <div className="text-3xl font-black text-amber-500/30">{item.step}</div>
+                <div className="text-base font-bold text-white">{item.title}</div>
+                <div className="text-sm text-slate-400 leading-relaxed">{item.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-12 text-center">
+          <div className="text-xs text-slate-700">
+            CoinX &mdash; CDP Stablecoin Protocol on Base Sepolia &middot; For educational/demo purposes only
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
